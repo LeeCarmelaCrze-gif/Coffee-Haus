@@ -947,8 +947,34 @@ address {
   text-align: center;
 }
 
-.cart-empty img {
+.empty-cart-icon {
+  position: relative;
   width: 114px;
+  height: 156px;
+}
+
+.empty-cart-icon img {
+  position: absolute;
+  inset: 0;
+  width: 114px;
+  height: 156px;
+}
+
+/* The three little lines above the cart blink on and off */
+.empty-cart-lines {
+  animation: cart-lines-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes cart-lines-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+/* Visitors who turn off motion in their settings get still lines */
+@media (prefers-reduced-motion: reduce) {
+  .empty-cart-lines {
+    animation: none;
+  }
 }
 
 .cart-empty p {

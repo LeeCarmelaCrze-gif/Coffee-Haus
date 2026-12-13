@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lato:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body class="page-cart">
 
@@ -69,7 +69,10 @@
       </div>
 
       <div class="cart-empty" id="cart-empty" hidden>
-        <img src="assets/images/empty-cart.png" alt="" aria-hidden="true" width="114" height="156">
+        <div class="empty-cart-icon" aria-hidden="true">
+          <img src="assets/images/empty-cart-body.png" alt="" width="114" height="156">
+          <img class="empty-cart-lines" src="assets/images/empty-cart-lines.png" alt="" width="114" height="156">
+        </div>
         <p>Your cart looks pretty empty,<br><a href="shop.html">add coffee to your cart now</a></p>
       </div>
     </section>

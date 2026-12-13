@@ -20,9 +20,16 @@
 
   --page-max: 1728px;
 
-  /* Green cursors (olive #898b3a with a dark-brown outline) */
+  /* Cursors: light brown (Dry Cocoa #5a4a42) with a dark-brown outline.
+     They flash olive green for a moment on every click (cursor.js). */
+  --cursor-default: url("assets/cursors/arrow-brown.svg?v=1") 4 5, url("assets/cursors/arrow-brown.png?v=1") 4 5, auto;
+  --cursor-pointer: url("assets/cursors/pointer-brown.svg?v=1") 10 2, url("assets/cursors/pointer-brown.png?v=1") 10 2, pointer;
+}
+
+/* Green flash while the mouse button is tapped */
+html.cursor-flash {
   --cursor-default: url("assets/cursors/arrow.svg?v=3") 4 5, url("assets/cursors/arrow.png?v=3") 4 5, auto;
-  --cursor-pointer: url("assets/cursors/pointer.svg") 10 2, url("assets/cursors/pointer.png") 10 2, pointer;
+  --cursor-pointer: url("assets/cursors/pointer.svg?v=1") 10 2, url("assets/cursors/pointer.png?v=1") 10 2, pointer;
 }
 
 *,

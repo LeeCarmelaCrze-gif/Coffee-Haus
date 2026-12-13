@@ -172,6 +172,14 @@
   document.querySelectorAll(".shop-card").forEach(buildControls);
   updateCartCount();
 
+  // Shared with the cart page (cart-page.js)
+  window.CoffeeHausCart = {
+    read: readCart,
+    save: function (items) { saveCart(items); updateCartCount(); },
+    money: money,
+    toast: showToast
+  };
+
   // Keep the count in step if the cart changes in another tab
   window.addEventListener("storage", function (e) {
     if (e.key === STORAGE_KEY) updateCartCount();

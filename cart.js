@@ -10,10 +10,11 @@
   "use strict";
 
   var STORAGE_KEY = "coffeeHausCart";
-  // priceChange is added to the 12 oz price shown on each card
+  // priceChange is added to the card's data-price
+  // data-price on each card is the 2 lbs price; 12 oz is $7 less
   var SIZES = [
-    { id: "12oz", label: "12 oz", priceChange: 0 },
-    { id: "2lbs", label: "2 lbs", priceChange: -7 }
+    { id: "12oz", label: "12 oz", priceChange: -7 },
+    { id: "2lbs", label: "2 lbs", priceChange: 0 }
   ];
 
   function money(n) {
@@ -274,6 +275,7 @@
     actions.appendChild(addBtn);
     card.appendChild(sizes);
     card.appendChild(actions);
+    updatePrice(); // show the price for the size that starts selected (12 oz)
   }
 
   setupFloatingCart();

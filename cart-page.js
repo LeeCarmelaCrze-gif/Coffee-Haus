@@ -104,7 +104,7 @@
   }
 
   checkout.addEventListener("click", function () {
-    Cart.toast("Checkout is coming soon");
+    window.location.href = "checkout.html";
   });
 
   render();

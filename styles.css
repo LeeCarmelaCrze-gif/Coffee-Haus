@@ -1193,9 +1193,504 @@ address {
 }
 
 /* =========================================================
+   Checkout page ("Chekout" in Figma)
+   ========================================================= */
+.checkout-page {
+  padding: 8px 0 56px;
+  background: var(--dry-cocoa);
+}
+
+.checkout-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 674px) minmax(0, 610px);
+  justify-content: space-between;
+  column-gap: 40px;
+  width: min(1512px, calc(100% - 48px));
+  min-height: 843px;
+  margin: 0 auto;
+  padding: 38px 66px 39px 45px;
+  border: 10px solid var(--espresso-bean);
+  border-radius: 25px;
+  background: rgba(137, 139, 58, 0.83);
+}
+
+/* ---------- Receipt card ---------- */
+.receipt {
+  display: flex;
+  flex-direction: column;
+  min-height: 746px;
+  padding: 32px 50px 20px 58px;
+  border-radius: 59px;
+  background: var(--warm-cream);
+  color: #000;
+}
+
+.receipt-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.2;
+}
+
+.receipt-title img {
+  width: 48px;
+  height: auto;
+}
+
+.receipt-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.receipt-item {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 90px;
+  align-items: baseline;
+  column-gap: 12px;
+  font-size: 24px;
+  line-height: 40px;
+}
+
+.receipt-qty,
+.receipt-price {
+  color: var(--olive);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-price {
+  text-align: right;
+}
+
+.receipt-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-align: center;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.receipt-empty {
+  margin: 30px 0 0;
+  font-family: var(--font-body);
+  font-size: 22px;
+  text-align: center;
+}
+
+.receipt-empty[hidden] {
+  display: none;
+}
+
+.receipt-empty a {
+  color: var(--olive);
+  text-decoration: underline;
+}
+
+.receipt-bottom {
+  margin-top: auto;
+}
+
+.receipt-fees {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 22px;
+}
+
+.receipt-fees > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.receipt-fees > div[hidden] {
+  display: none;
+}
+
+.receipt-fees dt,
+.receipt-fees dd {
+  margin: 0;
+}
+
+.receipt-fees dd {
+  font-variant-numeric: tabular-nums;
+}
+
+.receipt-promo-line {
+  margin-bottom: 4px;
+  color: var(--olive);
+  font-size: 20px;
+}
+
+.receipt-rule {
+  height: 11px;
+  margin: 12px -8px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--espresso-bean);
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0;
+  padding: 0 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, 2.78vw, 48px);
+  line-height: 1.4;
+}
+
+.receipt-total span:last-child {
+  color: var(--olive);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Promo + payment form ---------- */
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  color: var(--warm-cream);
+}
+
+.checkout-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(36px, 2.78vw, 48px);
+  line-height: 1.15;
+}
+
+.checkout-sub {
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.promo {
+  margin-top: 14px;
+}
+
+.promo-box {
+  display: flex;
+  align-items: center;
+  height: 53px;
+  padding: 0 7px 0 15px;
+  border-radius: 10px;
+  background: var(--warm-cream);
+}
+
+.promo-box input {
+  flex: 1;
+  min-width: 0;
+}
+
+.promo-apply {
+  flex: none;
+  width: 107px;
+  height: 37px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--dry-cocoa);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: var(--cursor-pointer);
+  transition: background-color 0.2s ease;
+}
+
+.promo-apply:hover {
+  background: var(--espresso-bean);
+}
+
+.promo-message {
+  min-height: 20px;
+  margin: 6px 0 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.promo-message.bad {
+  color: #ffd9c7;
+}
+
+.payment {
+  margin-top: 40px;
+}
+
+.demo-note {
+  margin: 6px 0 14px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Text boxes: cream with faint XXXXXXX placeholders, as in the design */
+.checkout-form input[type="text"] {
+  width: 100%;
+  height: 36px;
+  padding: 0 9px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: var(--warm-cream);
+  color: var(--espresso-bean);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.promo-box input[type="text"] {
+  height: 53px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+}
+
+.checkout-form input::placeholder {
+  color: #ded3b7;
+}
+
+.checkout-form input[type="text"]:focus {
+  border-color: var(--espresso-bean);
+}
+
+.field label {
+  display: block;
+  margin: 0 0 3px 9px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.field {
+  margin-bottom: 6px;
+}
+
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.field-half {
+  width: 217px;
+  max-width: 48%;
+}
+
+.field-row-small {
+  margin-top: 16px;
+}
+
+.field-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.field-inline label {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.field-inline input[type="text"] {
+  width: 95px;
+}
+
+.field.invalid input,
+.checkout-form .field.invalid input:focus {
+  border-color: #b8432f;
+}
+
+/* Agreement checkboxes: cream outlined squares */
+.agreements {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 46px;
+}
+
+.agree {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 12px;
+  color: var(--white);
+  cursor: var(--cursor-pointer);
+}
+
+.agree input {
+  position: absolute;
+  opacity: 0;
+  width: 18px;
+  height: 19px;
+  margin: 0;
+}
+
+.agree-box {
+  flex: none;
+  width: 18px;
+  height: 19px;
+  margin-top: 2px;
+  border: 4px solid var(--warm-cream);
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.agree input:checked + .agree-box {
+  background: var(--warm-cream)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.6 8.6 2.4' fill='none' stroke='%233a2a22' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 100% no-repeat;
+}
+
+.agree input:focus-visible + .agree-box {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+.agree.invalid .agree-box {
+  border-color: #ffd9c7;
+}
+
+.agree a {
+  text-decoration: underline;
+}
+
+.agree em {
+  font-style: italic;
+}
+
+.checkout-error {
+  min-height: 20px;
+  margin: 14px 0 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  color: #ffd9c7;
+}
+
+.purchase-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  width: 191px;
+  height: 69px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 34.5px;
+  background: var(--dry-cocoa);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 24px;
+  box-shadow: 8px 10px 4px rgba(0, 0, 0, 0.46);
+  cursor: var(--cursor-pointer);
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.purchase-button:hover {
+  background: var(--espresso-bean);
+}
+
+.purchase-button:active {
+  transform: translate(4px, 5px);
+  box-shadow: 4px 5px 3px rgba(0, 0, 0, 0.46);
+}
+
+.purchase-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------- Thank-you after PURCHASE ---------- */
+.checkout-panel.done .receipt,
+.checkout-panel.done .checkout-form {
+  display: none;
+}
+
+.checkout-panel.done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.order-done {
+  max-width: 560px;
+  padding: 56px 48px;
+  border-radius: 59px;
+  background: var(--warm-cream);
+  color: var(--espresso-bean);
+  text-align: center;
+}
+
+.order-done[hidden] {
+  display: none;
+}
+
+.order-done h2 {
+  margin: 10px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 48px;
+}
+
+.order-done p {
+  margin: 0 0 28px;
+  font-family: var(--font-body);
+  font-size: 22px;
+}
+
+.order-done .purchase-button {
+  display: inline-flex;
+  margin-left: 0;
+  width: auto;
+  padding: 0 34px;
+  font-size: 20px;
+}
+
+.page-checkout .site-footer {
+  margin-top: 0;
+}
+
+/* =========================================================
    Smaller screens
    ========================================================= */
 @media (max-width: 1100px) {
+  .checkout-panel {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+    padding: 32px;
+  }
+
+  .receipt {
+    min-height: 0;
+  }
+
+  .receipt-bottom {
+    margin-top: 40px;
+  }
+
   .cart-item {
     padding-left: 0;
   }
@@ -1380,5 +1875,63 @@ address {
   .cart-bean {
     width: 120%;
     top: 40px;
+  }
+
+  .checkout-panel {
+    width: calc(100% - 20px);
+    padding: 16px 14px 24px;
+    border-width: 6px;
+  }
+
+  .receipt {
+    padding: 24px 18px 18px;
+    border-radius: 32px;
+  }
+
+  .receipt-title {
+    font-size: 32px;
+  }
+
+  .receipt-item {
+    grid-template-columns: 40px minmax(0, 1fr) 64px;
+    column-gap: 8px;
+    font-size: 17px;
+    line-height: 30px;
+  }
+
+  .receipt-name {
+    white-space: normal;
+    text-align: left;
+  }
+
+  .receipt-fees {
+    font-size: 18px;
+  }
+
+  .field-row {
+    gap: 12px;
+  }
+
+  .field-half {
+    max-width: none;
+    flex: 1;
+  }
+
+  .field-row-small {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .field-inline label {
+    width: 100px;
+  }
+
+  .field-inline input[type="text"] {
+    width: 120px;
+  }
+
+  .order-done {
+    padding: 40px 22px;
+    border-radius: 32px;
   }
 }

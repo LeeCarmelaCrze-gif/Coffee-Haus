@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Coffee Haus</title>
+  <meta name="description" content="Coffee Haus checkout.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lato:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20">
+</head>
+<body class="page-checkout">
+
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <!-- ===== Header / menu bar ===== -->
+  <header class="site-header">
+    <a class="header-icon header-instagram" href="https://www.instagram.com/" aria-label="Coffee Haus on Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+        <circle cx="12" cy="12" r="4.3"/>
+        <circle cx="17.6" cy="6.4" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Coffee Haus — Nordisch Geröstet, Herzlich Serviert" width="557" height="139">
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-icon" href="search.html" aria-label="Search">
+        <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="7.5" r="6.2"/>
+          <path d="M12.6 11.8 18.5 16.8"/>
+        </svg>
+      </a>
+      <a class="header-icon cart-link" href="cart.html" aria-label="Cart">
+        <svg width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="cart-fill" d="M6.1 5H25l-3.4 8.7H8z"/>
+          <path d="M1 1.5h3.6l3.4 12.2h13.6L25 5H6.1"/>
+          <circle class="cart-fill" cx="9.6" cy="18.5" r="1.8"/>
+          <circle class="cart-fill" cx="19.8" cy="18.5" r="1.8"/>
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="checkout-panel">
+
+      <!-- ===== Receipt ===== -->
+      <section class="receipt" aria-labelledby="receipt-title">
+        <h1 id="receipt-title" class="receipt-title">
+          <img src="assets/images/receipt-bean.png" alt="" aria-hidden="true" width="57" height="56">
+          Receipt
+        </h1>
+
+        <!-- Filled in by checkout.js from the cart -->
+        <ul class="receipt-items" id="receipt-items"></ul>
+        <p class="receipt-empty" id="receipt-empty" hidden>Your cart is empty. <a href="shop.html">Add some coffee</a></p>
+
+        <div class="receipt-bottom">
+          <dl class="receipt-fees">
+            <div class="receipt-promo-line" id="receipt-promo-line" hidden>
+              <dt id="receipt-promo-label">Promo:</dt><dd id="receipt-promo">-$0.00</dd>
+            </div>
+            <div><dt>Extra Fees:</dt><dd id="receipt-extra">$5.00</dd></div>
+            <div><dt>Shipping fees:</dt><dd id="receipt-shipping">$10.00</dd></div>
+          </dl>
+          <hr class="receipt-rule">
+          <p class="receipt-total"><span>Total:</span> <span id="receipt-total">$0.00</span></p>
+        </div>
+      </section>
+
+      <!-- ===== Promo code + payment ===== -->
+      <form class="checkout-form" id="checkout-form" novalidate autocomplete="off">
+        <section class="promo" aria-labelledby="promo-title">
+          <h2 id="promo-title" class="checkout-heading">Promo Code?</h2>
+          <p class="checkout-sub">Add a possible promo code to get a chance off this order</p>
+          <div class="promo-box">
+            <label for="promo-code" class="visually-hidden">Promo code</label>
+            <input id="promo-code" name="promo" type="text" placeholder="XXXXXXX" autocapitalize="characters" spellcheck="false">
+            <button type="button" class="promo-apply" id="promo-apply">Apply Now</button>
+          </div>
+          <p class="promo-message" id="promo-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="payment" aria-labelledby="payment-title">
+          <h2 id="payment-title" class="checkout-heading">Payment Method</h2>
+          <p class="demo-note">Demo store: no payment is taken, and nothing you type here is sent or saved. Please don’t enter real card details.</p>
+
+          <div class="field field-full">
+            <label for="address">Address</label>
+            <input id="address" name="address" type="text" placeholder="XXXXXXX" required>
+          </div>
+          <div class="field-row">
+            <div class="field field-half">
+              <label for="town">Town</label>
+              <input id="town" name="town" type="text" placeholder="XXXXXXX" required>
+            </div>
+            <div class="field field-half">
+              <label for="country">Country</label>
+              <input id="country" name="country" type="text" placeholder="XXXXXXX" required>
+            </div>
+          </div>
+          <div class="field field-full">
+            <label for="card-number">Card Number</label>
+            <input id="card-number" name="card-number" type="text" inputmode="numeric" placeholder="XXXX XXXX XXXX XXXX" maxlength="23" required>
+          </div>
+          <div class="field-row field-row-small">
+            <div class="field field-inline">
+              <label for="security-pin">Security Pin</label>
+              <input id="security-pin" name="security-pin" type="text" inputmode="numeric" placeholder="xxx" maxlength="4" required>
+            </div>
+            <div class="field field-inline">
+              <label for="expiry">Expiration Date</label>
+              <input id="expiry" name="expiry" type="text" inputmode="numeric" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="field field-inline">
+              <label for="zip">Zip Code</label>
+              <input id="zip" name="zip" type="text" placeholder="xxx" maxlength="10" required>
+            </div>
+          </div>
+
+          <div class="agreements">
+            <label class="agree">
+              <input type="checkbox" id="agree-terms" required>
+              <span class="agree-box" aria-hidden="true"></span>
+              <span>By clicking this, this means that I’ve accepted the <a href="#" class="terms-link">Terms and Conditions</a> of this site meaning that in case of a return, I am aware and fully understand that <em>Coffee Haus</em> requests a down payment of 3 times the amount you paid as collateral mental reassurance</span>
+            </label>
+            <label class="agree">
+              <input type="checkbox" id="agree-demo" required>
+              <span class="agree-box" aria-hidden="true"></span>
+              <span>I acknowledge that all these products including the website are entirely false and I will not get charged for anything.</span>
+            </label>
+          </div>
+
+          <p class="checkout-error" id="checkout-error" role="alert"></p>
+          <button type="submit" class="purchase-button" id="purchase-button">PURCHASE</button>
+        </section>
+      </form>
+
+      <!-- ===== Shown after PURCHASE ===== -->
+      <section class="order-done" id="order-done" hidden aria-live="polite">
+        <img src="assets/images/receipt-bean.png" alt="" aria-hidden="true" width="57" height="56">
+        <h2>Thank you!</h2>
+        <p id="order-done-text">Your (pretend) order is on its way.</p>
+        <a class="purchase-button" href="shop.html">Back to the shop</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-info">
+      <address>Hafenstraße 27, Hamburg Germany, 20359</address>
+      <p class="footer-hours-title">Hours</p>
+      <ul class="footer-hours">
+        <li>Mon - Thurs - 8:00 am- 4:00 pm</li>
+        <li>Fri - Sat: 9:00 am - 4:00 pm</li>
+        <li>Sun: CLOSED</li>
+      </ul>
+    </div>
+    <img class="footer-photo" src="assets/images/footer-coffee.png" alt="" aria-hidden="true" width="388" height="164">
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="cart.js?v=10"></script>
+  <script src="checkout.js?v=2"></script>
+  <script src="cursor.js?v=1"></script>
+</body>
+</html>

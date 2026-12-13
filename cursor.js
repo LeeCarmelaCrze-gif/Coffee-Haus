@@ -42,7 +42,7 @@
   // Roast shades: dark grounds plus lighter ones that show on brown
   var COLORS = ["#3a2a22", "#4a362b", "#6b4f3f", "#8a6a52", "#a9876a"];
   var MAX = 140;       // most crumbs on screen at once
-  var LIFE = 1000;     // how long a crumb lasts (ms)
+  var LIFE = 500;      // how long a crumb lasts (ms)
   var SPACING = 7;     // px of mouse travel between sprinkles
 
   var canvas = document.createElement("canvas");

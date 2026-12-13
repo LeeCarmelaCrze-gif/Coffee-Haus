@@ -946,7 +946,10 @@ address {
 .checkout-button {
   position: absolute;
   top: -14px;
-  right: -65px;
+  /* Hang over the panel's corner like the design (65px on wide screens),
+     but never past the edge of the window: the overhang is limited to the
+     space beside the panel, minus a 14px gap. */
+  right: calc(-1 * clamp(0px, (100vw - min(1512px, 100vw - 48px)) / 2 - 14px, 65px));
   z-index: 2;
   padding: 23px 32px;
   border: 0;

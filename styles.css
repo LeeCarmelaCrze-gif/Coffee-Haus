@@ -580,6 +580,7 @@ address {
 .shop-price {
   font-size: clamp(24px, 1.85vw, 32px);
   line-height: 1.2;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Size picker: small filled bag = selected, outline = not selected */

@@ -93,6 +93,11 @@
       return basePrice + currentSize().priceChange;
     }
 
+    // Price on the card = price for the chosen size × quantity
+    function updatePrice() {
+      if (priceEl) priceEl.textContent = money(currentPrice() * qty);
+    }
+
     // Size picker: small bag = 12 oz, big bag = 2 lbs
     var sizes = document.createElement("div");
     sizes.className = "size-picker";
@@ -112,7 +117,7 @@
         sizes.querySelectorAll(".size-option").forEach(function (b) {
           b.setAttribute("aria-checked", b === btn ? "true" : "false");
         });
-        if (priceEl) priceEl.textContent = money(currentPrice());
+        updatePrice();
       });
       sizes.appendChild(btn);
     });
@@ -134,6 +139,7 @@
     function setQty(n) {
       qty = Math.max(1, Math.min(99, n));
       value.textContent = qty;
+      updatePrice();
     }
     minus.addEventListener("click", function () { setQty(qty - 1); });
     plus.addEventListener("click", function () { setQty(qty + 1); });

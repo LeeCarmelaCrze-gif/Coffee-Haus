@@ -16,9 +16,10 @@
   /* ---------- Settings you can change ---------- */
   var EXTRA_FEES = 5;
   var SHIPPING = 10;
-  // Promo codes: CODE: percent off the coffee (not the fees)
+  // Promo codes (not case-sensitive): CODE: percent off the whole total,
+  // fees included
   var PROMO_CODES = {
-    HAUS10: 10
+    GODILOVECOFFEE: 40
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -38,9 +39,10 @@
   function totals() {
     var items = Cart.read();
     var subtotal = items.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
-    var discount = Math.round(subtotal * promoPercent) / 100;
     var fees = items.length ? EXTRA_FEES + SHIPPING : 0;
-    return { items: items, subtotal: subtotal, discount: discount, total: subtotal - discount + fees };
+    var beforePromo = subtotal + fees;
+    var discount = Math.round(beforePromo * promoPercent) / 100;
+    return { items: items, subtotal: subtotal, discount: discount, total: beforePromo - discount };
   }
 
   function render() {
@@ -62,7 +64,7 @@
     $("receipt-extra").textContent = Cart.money(empty ? 0 : EXTRA_FEES);
     $("receipt-shipping").textContent = Cart.money(empty ? 0 : SHIPPING);
     $("receipt-promo-line").hidden = !promoPercent || empty;
-    $("receipt-promo-label").textContent = "Promo (" + promoCode + " " + promoPercent + "% off):";
+    $("receipt-promo-label").textContent = "Promo (" + promoPercent + "% off):";
     $("receipt-promo").textContent = "-" + Cart.money(t.discount);
     $("receipt-total").textContent = Cart.money(t.total);
     $("purchase-button").disabled = empty;
@@ -84,7 +86,7 @@
     if (PROMO_CODES[code]) {
       promoPercent = PROMO_CODES[code];
       promoCode = code;
-      promoMsg.textContent = code + " applied: " + promoPercent + "% off your coffee.";
+      promoMsg.textContent = "Code applied: " + promoPercent + "% off your total.";
       promoMsg.className = "promo-message good";
     } else {
       promoPercent = 0;

@@ -20,20 +20,9 @@
 
   --page-max: 1728px;
 
-  /* Green cursors (olive #898b3a). Most of the site is brown, so the
-     default cursors have a cream outline; cream areas switch to the
-     dark-outlined ones (see "Cursors on cream areas" below). */
-  --cursor-default: url("assets/cursors/arrow-cream.svg?v=1") 4 5, url("assets/cursors/arrow-cream.png?v=1") 4 5, auto;
-  --cursor-pointer: url("assets/cursors/pointer-cream.svg?v=1") 10 2, url("assets/cursors/pointer-cream.png?v=1") 10 2, pointer;
-}
-
-/* Cursors on cream areas: dark-brown outline */
-.hero,
-.shop-panel,
-.cart-panel {
+  /* Green cursors (olive #898b3a with a dark-brown outline) */
   --cursor-default: url("assets/cursors/arrow.svg?v=3") 4 5, url("assets/cursors/arrow.png?v=3") 4 5, auto;
-  --cursor-pointer: url("assets/cursors/pointer.svg?v=1") 10 2, url("assets/cursors/pointer.png?v=1") 10 2, pointer;
-  cursor: var(--cursor-default);
+  --cursor-pointer: url("assets/cursors/pointer.svg") 10 2, url("assets/cursors/pointer.png") 10 2, pointer;
 }
 
 *,

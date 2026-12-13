@@ -10,10 +10,15 @@
   "use strict";
 
   var STORAGE_KEY = "coffeeHausCart";
+  // priceChange is added to the 12 oz price shown on each card
   var SIZES = [
-    { id: "12oz", label: "12 oz" },
-    { id: "2lbs", label: "2 lbs" }
+    { id: "12oz", label: "12 oz", priceChange: 0 },
+    { id: "2lbs", label: "2 lbs", priceChange: -7 }
   ];
+
+  function money(n) {
+    return "$" + n.toFixed(2);
+  }
 
   /* ---------- Saved cart ---------- */
   function readCart() {
@@ -75,8 +80,18 @@
   /* ---------- Product card controls ---------- */
   function buildControls(card) {
     var name = card.getAttribute("data-name");
+    var basePrice = Number(card.getAttribute("data-price"));
+    var priceEl = card.querySelector(".shop-price");
     var qty = 1;
     var size = SIZES[0].id;
+
+    function currentSize() {
+      return SIZES.filter(function (s) { return s.id === size; })[0];
+    }
+
+    function currentPrice() {
+      return basePrice + currentSize().priceChange;
+    }
 
     // Size picker: small bag = 12 oz, big bag = 2 lbs
     var sizes = document.createElement("div");
@@ -90,12 +105,14 @@
       btn.className = "size-option size-" + s.id;
       btn.setAttribute("role", "radio");
       btn.setAttribute("aria-checked", index === 0 ? "true" : "false");
+      btn.setAttribute("aria-label", s.label + ", " + money(basePrice + s.priceChange));
       btn.innerHTML = '<span class="size-bag"><span class="size-label">' + s.label + "</span></span>";
       btn.addEventListener("click", function () {
         size = s.id;
         sizes.querySelectorAll(".size-option").forEach(function (b) {
           b.setAttribute("aria-checked", b === btn ? "true" : "false");
         });
+        if (priceEl) priceEl.textContent = money(currentPrice());
       });
       sizes.appendChild(btn);
     });
@@ -126,11 +143,11 @@
     addBtn.className = "add-to-cart";
     addBtn.textContent = "Add to Cart";
     addBtn.addEventListener("click", function () {
-      var sizeLabel = SIZES.filter(function (s) { return s.id === size; })[0].label;
+      var sizeLabel = currentSize().label;
       addToCart({
         id: card.getAttribute("data-id"),
         name: name,
-        price: Number(card.getAttribute("data-price")),
+        price: currentPrice(),
         size: size,
         sizeLabel: sizeLabel,
         image: card.querySelector("img").getAttribute("src"),

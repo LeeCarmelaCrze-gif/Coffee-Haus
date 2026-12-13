@@ -26,7 +26,8 @@
 })();
 
 /* =========================================================
-   Coffee crumbs that sprinkle off the mouse as it moves
+   Coffee crumbs left behind along the mouse's path; they stay
+   where they land (no falling) and fade out
    Drawn on one see-through canvas laid over the page, so it
    never blocks clicks. Off for touch screens and for visitors
    who turn on "reduce motion".
@@ -41,7 +42,7 @@
   // Roast shades: dark grounds plus lighter ones that show on brown
   var COLORS = ["#3a2a22", "#4a362b", "#6b4f3f", "#8a6a52", "#a9876a"];
   var MAX = 140;       // most crumbs on screen at once
-  var LIFE = 900;      // how long a crumb lasts (ms)
+  var LIFE = 1000;     // how long a crumb lasts (ms)
   var SPACING = 7;     // px of mouse travel between sprinkles
 
   var canvas = document.createElement("canvas");
@@ -66,7 +67,7 @@
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
-  function makeCrumb(x, y, dx, dy) {
+  function makeCrumb(x, y) {
     var bean = Math.random() < 0.12;
     var size = bean ? rand(3.2, 4.6) : rand(1.1, 2.8);
     // a lumpy outline so each crumb looks like a real ground
@@ -77,13 +78,10 @@
       points.push([Math.cos(a) * size * rand(0.65, 1.15), Math.sin(a) * size * rand(0.65, 1.15)]);
     }
     return {
-      x: x + rand(-4, 4),
-      y: y + rand(-2, 4),
-      // a little drift opposite to the mouse's motion, then gravity
-      vx: -dx * 0.04 + rand(-0.35, 0.35),
-      vy: -dy * 0.02 + rand(-0.6, 0.1),
+      // scattered a few px either side of the exact path
+      x: x + rand(-3.5, 3.5),
+      y: y + rand(-3.5, 3.5),
       rot: rand(0, Math.PI * 2),
-      spin: rand(-0.12, 0.12),
       size: size,
       bean: bean,
       points: points,
@@ -126,13 +124,8 @@
       var c = crumbs[i];
       var age = (now - c.born) / LIFE;
       if (age >= 1) { crumbs.splice(i, 1); continue; }
-      c.vy += 0.09;          // gravity
-      c.vx *= 0.985;         // a touch of air drag
-      c.x += c.vx;
-      c.y += c.vy;
-      c.rot += c.spin;
-      // full strength at first, then fade out
-      drawCrumb(c, age < 0.55 ? 1 : 1 - (age - 0.55) / 0.45);
+      // crumbs stay put along the trail: full strength at first, then fade out
+      drawCrumb(c, age < 0.35 ? 1 : 1 - (age - 0.35) / 0.65);
     }
     if (crumbs.length) {
       requestAnimationFrame(frame);
@@ -153,7 +146,10 @@
     var count = Math.random() < 0.5 ? 1 : 2;
     for (var i = 0; i < count; i++) {
       if (crumbs.length >= MAX) crumbs.shift();
-      crumbs.push(makeCrumb(x + 6, y + 10, dx, dy)); // just below the cursor tip
+      // drop the crumb a little way back along the path, behind the cursor tip
+      var back = Math.random() * 6;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      crumbs.push(makeCrumb(x - (dx / len) * back, y - (dy / len) * back));
     }
     if (!running) {
       running = true;

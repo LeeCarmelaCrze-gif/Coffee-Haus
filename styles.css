@@ -1787,9 +1787,6 @@ address {
     column-gap: 16px;
   }
 
-  .product-brand {
-    font-size: 12px;
-  }
 
   .shop-banner {
     padding: 0 16px;
@@ -1819,30 +1816,14 @@ address {
     padding: 72px 16px 140px;
   }
 
-  .shop-grid {
-    column-gap: 16px;
-    row-gap: 64px;
-  }
 
   .shop-name {
     margin-top: 16px;
     white-space: normal;
   }
 
-  .shop-brand {
-    font-size: 12px;
-  }
 
-  .shop-actions {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
 
-  .add-to-cart {
-    width: auto;
-    padding: 11px 14px;
-    font-size: 14px;
-  }
 
   .beans-strip {
     display: none;
@@ -1943,5 +1924,36 @@ address {
   .order-done {
     padding: 40px 22px;
     border-radius: 32px;
+  }
+
+  /* Phones: one product at a time, centered */
+  .product-grid {
+    grid-template-columns: minmax(0, 330px);
+    justify-content: center;
+    row-gap: 56px;
+  }
+
+  .shop-grid {
+    grid-template-columns: minmax(0, 300px);
+    justify-content: center;
+    row-gap: 72px;
+  }
+
+  .shop-card > img {
+    max-width: 300px;
+  }
+
+  .product-brand,
+  .shop-brand {
+    font-size: 14px;
+  }
+
+  .shop-actions {
+    flex-wrap: nowrap;
+  }
+
+  .add-to-cart {
+    width: 142px;
+    font-size: 16px;
   }
 }

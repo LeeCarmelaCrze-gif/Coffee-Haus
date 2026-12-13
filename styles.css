@@ -21,7 +21,7 @@
   --page-max: 1728px;
 
   /* Green cursors (olive #898b3a with a dark-brown outline) */
-  --cursor-default: url("assets/cursors/arrow.svg") 3 3, url("assets/cursors/arrow.png") 3 3, auto;
+  --cursor-default: url("assets/cursors/arrow.svg?v=2") 4 4, url("assets/cursors/arrow.png?v=2") 4 4, auto;
   --cursor-pointer: url("assets/cursors/pointer.svg") 10 2, url("assets/cursors/pointer.png") 10 2, pointer;
 }
 

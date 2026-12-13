@@ -425,6 +425,27 @@ address {
   position: relative;
 }
 
+/* Cart icon fills in white on hover (and keyboard focus) */
+.cart-link svg {
+  transition: color 0.2s ease;
+}
+
+.cart-link .cart-fill {
+  fill: transparent;
+  transition: fill 0.2s ease;
+}
+
+.cart-link:hover,
+.cart-link:focus-visible {
+  opacity: 1;
+  color: var(--white);
+}
+
+.cart-link:hover .cart-fill,
+.cart-link:focus-visible .cart-fill {
+  fill: var(--white);
+}
+
 .cart-count {
   position: absolute;
   top: -8px;

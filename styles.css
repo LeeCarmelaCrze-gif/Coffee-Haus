@@ -198,8 +198,10 @@ address {
   line-height: 0;
 }
 
+/* Sized by height so every greeting has the same letter size */
 .hero-title img {
-  width: clamp(240px, 31.9vw, 551px);
+  width: auto;
+  height: clamp(29px, 3.88vw, 67px);
   margin: 0 auto;
 }
 

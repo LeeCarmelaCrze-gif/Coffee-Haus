@@ -163,7 +163,29 @@ address {
   position: relative;
   z-index: 2;
   width: clamp(180px, 20.9vw, 361px);
+  aspect-ratio: 361 / 120;
   margin: 0 auto;
+}
+
+.hero-clock svg,
+.hero-clock img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 7-segment digits: faint "8" behind, dark segments for the time */
+.hero-clock .seg {
+  fill: rgba(58, 40, 34, 0.15);
+  transition: fill 0.25s ease;
+}
+
+.hero-clock .seg.on {
+  fill: var(--espresso-bean);
+}
+
+.hero-clock .colon {
+  fill: var(--dry-cocoa);
 }
 
 .hero-title {
@@ -179,6 +201,26 @@ address {
 .hero-title img {
   width: clamp(240px, 31.9vw, 551px);
   margin: 0 auto;
+}
+
+/* Text version of the greeting, used only if its image is missing */
+.hero-title-text {
+  display: none;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(36px, 4.4vw, 76px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--espresso-bean);
+}
+
+.hero-title.text-mode img {
+  display: none;
+}
+
+.hero-title.text-mode .hero-title-text {
+  display: block;
 }
 
 /* Coffee bean shapes. Same brown as the section below, so they

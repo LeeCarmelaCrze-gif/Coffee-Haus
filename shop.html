@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Coffee Bags — Coffee Haus</title>
+  <meta name="description" content="Shop Coffee Haus powder coffee: Ube, Dark Roast, Vanilla, Caramel, French Brew, Cinnamon, Peppermint, Pumpkin and Matcha.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lato:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body class="page-shop">
+
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <!-- ===== Header / menu bar ===== -->
+  <header class="site-header">
+    <a class="header-icon header-instagram" href="https://www.instagram.com/" aria-label="Coffee Haus on Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+        <circle cx="12" cy="12" r="4.3"/>
+        <circle cx="17.6" cy="6.4" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Coffee Haus — Nordisch Geröstet, Herzlich Serviert" width="557" height="139">
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active" aria-current="page">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-icon" href="search.html" aria-label="Search">
+        <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="7.5" r="6.2"/>
+          <path d="M12.6 11.8 18.5 16.8"/>
+        </svg>
+      </a>
+      <a class="header-icon cart-link" href="cart.html" aria-label="Cart">
+        <svg width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 1.5h3.6l3.4 12.2h13.6L25 5H6.1"/>
+          <circle cx="9.6" cy="18.5" r="1.8"/>
+          <circle cx="19.8" cy="18.5" r="1.8"/>
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== Breadcrumb ===== -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a> <strong>/ Coffee Bags</strong>
+  </nav>
+
+  <main>
+    <!-- ===== Shop hero ===== -->
+    <section class="shop-hero">
+      <img class="shop-hero-img" src="assets/images/shop-hero.png" alt="Espresso pouring from a café machine into two white cups" width="1725" height="669">
+      <h1 class="shop-hero-title">Keep a bag by the kettle. That’s the whole routine</h1>
+    </section>
+
+    <!-- ===== Products ===== -->
+    <section class="shop-panel" aria-label="Coffee bags">
+      <img class="beans-strip beans-strip-left" src="assets/images/beans-strip-left.png" alt="" aria-hidden="true">
+      <img class="beans-strip beans-strip-right" src="assets/images/beans-strip-right.png" alt="" aria-hidden="true">
+
+      <ul class="shop-grid">
+        <!-- Each card: data-id, name and price are used by the cart -->
+        <li class="shop-card" data-id="ube" data-name="Ube Powder" data-price="25">
+          <img src="assets/images/shop/ube.png" alt="Ube Powder coffee bag" width="262" height="434">
+          <h2 class="shop-name">Ube Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$25.00</p>
+        </li>
+        <li class="shop-card" data-id="dark-roast" data-name="Dark Roast Powder" data-price="20">
+          <img src="assets/images/shop/dark-roast.png" alt="Dark Roast Powder coffee bag" width="282" height="435">
+          <h2 class="shop-name">Dark Roast Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$20.00</p>
+        </li>
+        <li class="shop-card" data-id="vanilla" data-name="Vanilla Powder" data-price="20">
+          <img src="assets/images/shop/vanilla.png" alt="Vanilla Powder coffee bag" width="282" height="427">
+          <h2 class="shop-name">Vanilla Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$20.00</p>
+        </li>
+        <li class="shop-card" data-id="caramel" data-name="Caramel Powder" data-price="25">
+          <img src="assets/images/shop/caramel.png" alt="Caramel Powder coffee bag" width="261" height="433">
+          <h2 class="shop-name">Caramel Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$25.00</p>
+        </li>
+        <li class="shop-card" data-id="french-brew" data-name="French Brew Powder" data-price="20">
+          <img src="assets/images/shop/french-brew.png" alt="French Brew Powder coffee bag" width="282" height="434">
+          <h2 class="shop-name">French Brew Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$20.00</p>
+        </li>
+        <li class="shop-card" data-id="cinnamon" data-name="Cinnamon Powder" data-price="20">
+          <img src="assets/images/shop/cinnamon.png" alt="Cinnamon Powder coffee bag" width="282" height="427">
+          <h2 class="shop-name">Cinnamon Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$20.00</p>
+        </li>
+        <li class="shop-card" data-id="peppermint" data-name="Peppermint Powder" data-price="25">
+          <img src="assets/images/shop/peppermint.png" alt="Peppermint Powder coffee bag" width="270" height="426">
+          <h2 class="shop-name">Peppermint Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$25.00</p>
+        </li>
+        <li class="shop-card" data-id="pumpkin" data-name="Pumpkin Powder" data-price="20">
+          <img src="assets/images/shop/pumpkin.png" alt="Pumpkin Powder coffee bag" width="282" height="427">
+          <h2 class="shop-name">Pumpkin Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$20.00</p>
+        </li>
+        <li class="shop-card" data-id="matcha" data-name="Matcha Powder" data-price="20">
+          <img src="assets/images/shop/matcha.png" alt="Matcha Powder coffee bag" width="282" height="427">
+          <h2 class="shop-name">Matcha Powder</h2>
+          <p class="shop-brand">Coffee Haus</p>
+          <p class="shop-price">$20.00</p>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-info">
+      <address>Hafenstraße 27, Hamburg Germany, 20359</address>
+      <p class="footer-hours-title">Hours</p>
+      <ul class="footer-hours">
+        <li>Mon - Thurs - 8:00 am- 4:00 pm</li>
+        <li>Fri - Sat: 9:00 am - 4:00 pm</li>
+        <li>Sun: CLOSED</li>
+      </ul>
+    </div>
+    <img class="footer-photo" src="assets/images/footer-coffee.png" alt="" aria-hidden="true" width="388" height="164">
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="cart.js?v=1"></script>
+</body>
+</html>

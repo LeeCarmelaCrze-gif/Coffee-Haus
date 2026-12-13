@@ -8,7 +8,7 @@
   --espresso-bean: #3a2a22;   /* header + footer */
   --dry-cocoa: #5a4a42;       /* main brown background */
   --warm-cream: #f1e9d4;      /* hero background + nav text */
-  --olive-oil: #8a8a3a;
+  --olive: #898b3a;
   --black: #000;
   --white: #fff;
 
@@ -16,6 +16,7 @@
   --font-display: "Bodoni 72 Oldstyle", "Bodoni 72", "Bodoni Moda", "Didot", serif;
   --font-body: "Cochin", "Cormorant Garamond", "Garamond", serif;
   --font-button: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --font-ui: "Lato", "Helvetica Neue", Arial, sans-serif;
 
   --page-max: 1728px;
 }
@@ -418,9 +419,319 @@ address {
 }
 
 /* =========================================================
+   Shared: cart count, toast
+   ========================================================= */
+.cart-link {
+  position: relative;
+}
+
+.cart-count {
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--olive);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+}
+
+.cart-count[hidden] {
+  display: none;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 50;
+  transform: translate(-50%, 20px);
+  max-width: calc(100% - 32px);
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: var(--espresso-bean);
+  color: var(--warm-cream);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =========================================================
+   Shop page ("Store bags" in Figma)
+   ========================================================= */
+.breadcrumb {
+  height: 42px;
+  padding: 13px 15px 0;
+  background: var(--olive);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.shop-hero {
+  background: var(--dry-cocoa);
+  text-align: center;
+}
+
+.shop-hero-img {
+  width: 100%;
+}
+
+.shop-hero-title {
+  margin: 0;
+  padding: 22px 24px 50px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(26px, 2.78vw, 48px);
+  line-height: 1.2;
+  color: var(--white);
+}
+
+.shop-panel {
+  position: relative;
+  background: var(--warm-cream);
+  border-radius: clamp(32px, 3.9vw, 68px) clamp(32px, 3.9vw, 68px) 0 0;
+  padding: 166px 24px 265px;
+}
+
+.beans-strip {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+.beans-strip-left {
+  left: 0;
+  top: -36px;
+  width: 16.4%;
+}
+
+.beans-strip-right {
+  right: 0;
+  top: -50px;
+  width: 14.5%;
+}
+
+.shop-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 281px));
+  justify-content: center;
+  column-gap: clamp(40px, 12.7vw, 220px);
+  row-gap: 161px;
+}
+
+.shop-card {
+  display: flex;
+  flex-direction: column;
+  color: var(--espresso-bean);
+}
+
+.shop-card > img {
+  width: 100%;
+  aspect-ratio: 281 / 432;
+  object-fit: contain;
+  object-position: left top;
+}
+
+.shop-name,
+.shop-brand,
+.shop-price {
+  margin: 0;
+  padding-left: 10px;
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+.shop-name {
+  margin-top: 46px;
+  white-space: nowrap;
+  font-size: clamp(24px, 1.85vw, 32px);
+  line-height: 1.2;
+}
+
+.shop-brand {
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.56em;
+  line-height: 1.25;
+}
+
+.shop-price {
+  font-size: clamp(24px, 1.85vw, 32px);
+  line-height: 1.2;
+}
+
+/* Size picker: small filled bag = selected, outline = not selected */
+.size-picker {
+  display: flex;
+  align-items: flex-end;
+  gap: 25px;
+  height: 54px;
+  margin: 9px 0 0 10px;
+}
+
+.size-option {
+  display: flex;
+  align-items: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.size-bag {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border: 2px solid var(--espresso-bean);
+  border-radius: 4px 4px 3px 3px;
+  color: var(--espresso-bean);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* the folded top edge of the bag */
+.size-bag::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: -2px;
+  right: -2px;
+  height: 2px;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.size-12oz .size-bag {
+  width: 27px;
+  height: 37px;
+}
+
+.size-2lbs .size-bag {
+  width: 40px;
+  height: 50px;
+}
+
+.size-label {
+  padding-bottom: 3px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.size-option[aria-checked="true"] .size-bag {
+  background: var(--espresso-bean);
+  color: var(--warm-cream);
+}
+
+.size-option:hover .size-bag,
+.size-option:focus-visible .size-bag {
+  box-shadow: 0 0 0 3px rgba(137, 139, 58, 0.45);
+}
+
+.shop-actions {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  margin: 23px 0 0 5px;
+}
+
+.qty-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 71px;
+  height: 44px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--dry-cocoa);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.qty-btn {
+  width: 18px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  opacity: 0.7;
+}
+
+.add-to-cart {
+  width: 142px;
+  height: 44px;
+  padding: 11px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--olive);
+  color: var(--white);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-to-cart:hover {
+  background: #74762f;
+}
+
+.add-to-cart:active {
+  transform: scale(0.97);
+}
+
+.page-shop .site-footer {
+  z-index: 2;
+  margin-top: 0;
+}
+
+/* =========================================================
    Smaller screens
    ========================================================= */
 @media (max-width: 1100px) {
+  .shop-name {
+    white-space: normal;
+  }
+
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 281px));
+    row-gap: 96px;
+  }
+
   .product-grid {
     grid-template-columns: repeat(2, 1fr);
     max-width: 760px;
@@ -516,5 +827,38 @@ address {
     top: auto;
     bottom: 18px;
     width: min(388px, 100%);
+  }
+
+  .shop-panel {
+    padding: 72px 16px 140px;
+  }
+
+  .shop-grid {
+    column-gap: 16px;
+    row-gap: 64px;
+  }
+
+  .shop-name {
+    margin-top: 16px;
+    white-space: normal;
+  }
+
+  .shop-brand {
+    font-size: 12px;
+  }
+
+  .shop-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .add-to-cart {
+    width: auto;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+
+  .beans-strip {
+    display: none;
   }
 }

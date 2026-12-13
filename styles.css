@@ -1673,6 +1673,16 @@ address {
   margin-top: 0;
 }
 
+/* Canvas for the coffee crumbs that follow the mouse (cursor.js) */
+.crumb-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 /* =========================================================
    Smaller screens
    ========================================================= */

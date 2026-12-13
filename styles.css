@@ -1,0 +1,476 @@
+/* =========================================================
+   Coffee Haus — homepage styles
+   Built from Figma frame "MAIN Homescreen" (1728px wide)
+   ========================================================= */
+
+:root {
+  /* Colors (from the Figma style sheet) */
+  --espresso-bean: #3a2a22;   /* header + footer */
+  --dry-cocoa: #5a4a42;       /* main brown background */
+  --warm-cream: #f1e9d4;      /* hero background + nav text */
+  --olive-oil: #8a8a3a;
+  --black: #000;
+  --white: #fff;
+
+  /* Fonts — the design fonts first, web fallbacks after */
+  --font-display: "Bodoni 72 Oldstyle", "Bodoni 72", "Bodoni Moda", "Didot", serif;
+  --font-body: "Cochin", "Cormorant Garamond", "Garamond", serif;
+  --font-button: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+
+  --page-max: 1728px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--dry-cocoa);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+p,
+ul,
+address {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+address {
+  font-style: normal;
+}
+
+/* ---------- Top black bar ---------- */
+.top-bar {
+  height: 38px;
+  background: var(--black);
+}
+
+/* ---------- Header / menu bar ---------- */
+.site-header {
+  position: relative;
+  height: 171px;
+  background: var(--espresso-bean);
+  color: var(--warm-cream);
+}
+
+.logo {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(557px, 70vw);
+}
+
+.main-nav {
+  position: absolute;
+  top: 138px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 18px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 17px;
+  white-space: nowrap;
+}
+
+.main-nav a {
+  position: relative;
+  padding-bottom: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.main-nav a:hover {
+  opacity: 0.75;
+}
+
+/* Underline under the current page (the short line under "Home") */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.5px;
+  width: 33px;
+  height: 1px;
+  background: var(--warm-cream);
+}
+
+.header-icon {
+  display: inline-flex;
+  color: var(--warm-cream);
+  transition: opacity 0.2s ease;
+}
+
+.header-icon:hover {
+  opacity: 0.75;
+}
+
+.header-instagram {
+  position: absolute;
+  top: 55px;
+  left: 30px;
+}
+
+.header-actions {
+  position: absolute;
+  top: 35px;
+  right: 36px;
+  display: flex;
+  align-items: center;
+  gap: 42px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  z-index: 0;
+  background: var(--warm-cream);
+  /* Same proportions as the Figma frame: 1728 wide × 697 tall */
+  aspect-ratio: 1728 / 697;
+  padding-top: clamp(80px, 11.63vw, 201px);
+  text-align: center;
+}
+
+.hero-clock {
+  position: relative;
+  z-index: 2;
+  width: clamp(180px, 20.9vw, 361px);
+  margin: 0 auto;
+}
+
+.hero-title {
+  position: relative;
+  z-index: 2;
+  /* "Good Morning" is set in Havens Brooke, so it's exported from Figma as an
+     image to look the same for every visitor (the alt text keeps it readable). */
+  margin-top: clamp(14px, 1.8vw, 31px);
+  font-weight: 400;
+  line-height: 0;
+}
+
+.hero-title img {
+  width: clamp(240px, 31.9vw, 551px);
+  margin: 0 auto;
+}
+
+/* Coffee bean shapes. Same brown as the section below, so they
+   blend into it and hang over the edge, like in the design. */
+.bean {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.bean-left {
+  left: 0;
+  top: 46.05%;
+  width: 29.17%;
+}
+
+.bean-middle {
+  left: 17.19%;
+  top: 70.16%;
+  width: 32.81%;
+}
+
+.beans-right {
+  left: 69.68%;
+  top: 58.11%;
+  width: 30.32%;
+}
+
+/* ---------- Best Sellers ---------- */
+.best-sellers {
+  position: relative;
+  z-index: 1;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 102px 62px 0;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(40px, 3.7vw, 64px);
+  line-height: 71px;
+  text-align: center;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: clamp(24px, 5vw, 86px);
+  row-gap: 48px;
+  margin-top: 86px;
+}
+
+.product-card a {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 327 / 542;
+  object-fit: cover;
+  border-radius: 25px;
+  transition: transform 0.3s ease;
+}
+
+.product-card a:hover img {
+  transform: translateY(-6px);
+}
+
+.product-name,
+.product-brand,
+.product-price {
+  padding-left: clamp(0px, 2vw, 36px);
+}
+
+.product-name {
+  margin-top: 15px;
+  font-family: var(--font-body);
+  font-size: clamp(22px, 1.85vw, 32px);
+  line-height: 1.2;
+}
+
+.product-brand {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0.56em; /* 8.96px at 16px */
+  line-height: 1.25;
+}
+
+.product-price {
+  font-family: var(--font-body);
+  font-size: clamp(22px, 1.85vw, 32px);
+  line-height: 1.2;
+}
+
+/* ---------- Shop banner ---------- */
+.shop-banner {
+  position: relative;
+  max-width: 1673px;
+  margin: 84px auto 0;
+  padding: 0 26px;
+}
+
+.shop-banner-img {
+  width: 100%;
+  border-radius: 25px;
+}
+
+.shop-banner-text {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* centered on the dark right side of the banner */
+  left: calc(26px + 72% );
+  right: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(16px, 2.6vw, 44px);
+  padding: 0 16px;
+  text-align: center;
+}
+
+.shop-banner-text h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.78vw, 48px);
+  line-height: 1.2;
+  max-width: 448px;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 23px 32px;
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  font-family: var(--font-button);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--white);
+  white-space: nowrap;
+  filter: drop-shadow(0 5px 7.5px rgba(37, 44, 97, 0.15));
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.pill-button:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  position: relative;
+  margin-top: 84px;
+  min-height: 213px;
+  background: var(--espresso-bean);
+  padding: 29px 41px;
+}
+
+.footer-info {
+  position: relative;
+  z-index: 1;
+  font-size: 20px;
+  line-height: 1.22;
+}
+
+.site-footer address,
+.footer-hours-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.footer-hours-title {
+  margin-top: 1.22em;
+}
+
+.footer-hours {
+  font-family: var(--font-body);
+}
+
+.footer-photo {
+  position: absolute;
+  top: 18px;
+  right: 0;
+  width: 388px;
+}
+
+/* =========================================================
+   Smaller screens
+   ========================================================= */
+@media (max-width: 1100px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .site-header {
+    height: 172px;
+  }
+
+  .logo {
+    top: 46px;
+    width: min(420px, 78vw);
+  }
+
+  .main-nav {
+    top: 144px;
+  }
+
+  .header-instagram {
+    top: 14px;
+    left: 16px;
+  }
+
+  .header-actions {
+    top: 16px;
+    right: 16px;
+    gap: 22px;
+  }
+
+  /* Phone hero: fixed height, beans anchored to the bottom edge */
+  .hero {
+    aspect-ratio: auto;
+    height: 380px;
+    padding-top: 72px;
+  }
+
+  .bean-left {
+    top: auto;
+    bottom: -1%;
+    width: 48%;
+  }
+
+  .bean-middle {
+    top: auto;
+    bottom: -20%;
+    left: 22%;
+    width: 52%;
+  }
+
+  .beans-right {
+    top: auto;
+    bottom: -26%;
+    left: 56%;
+    width: 48%;
+  }
+
+  .best-sellers {
+    padding: 72px 20px 0;
+  }
+
+  .product-grid {
+    margin-top: 48px;
+    column-gap: 16px;
+  }
+
+  .product-brand {
+    font-size: 12px;
+  }
+
+  .shop-banner {
+    padding: 0 16px;
+  }
+
+  .shop-banner-text {
+    position: static;
+    margin-top: 24px;
+    padding: 0;
+  }
+
+  .site-footer {
+    padding: 29px 20px 200px;
+  }
+
+  .footer-info {
+    font-size: 17px;
+  }
+
+  .footer-photo {
+    top: auto;
+    bottom: 18px;
+    width: min(388px, 100%);
+  }
+}

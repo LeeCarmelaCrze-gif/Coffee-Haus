@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Haus — Nordisch Geröstet, Herzlich Serviert</title>
+  <meta name="description" content="Coffee Haus, Hamburg. Small-batch powder coffee: Ube, Caramel, Peppermint, Dark Roast and more.">
+  <!-- Web fallbacks for visitors who don't have the design fonts (Bodoni 72, Cochin, Havens Brooke) installed -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <!-- ===== Header / menu bar ===== -->
+  <header class="site-header">
+    <a class="header-icon header-instagram" href="https://www.instagram.com/" aria-label="Coffee Haus on Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+        <circle cx="12" cy="12" r="4.3"/>
+        <circle cx="17.6" cy="6.4" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Coffee Haus — Nordisch Geröstet, Herzlich Serviert" width="557" height="139">
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html" class="active" aria-current="page">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-icon" href="search.html" aria-label="Search">
+        <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="7.5" r="6.2"/>
+          <path d="M12.6 11.8 18.5 16.8"/>
+        </svg>
+      </a>
+      <a class="header-icon" href="cart.html" aria-label="Cart">
+        <svg width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M1 1.5h3.6l3.4 12.2h13.6L25 5H6.1"/>
+          <circle cx="9.6" cy="18.5" r="1.8"/>
+          <circle cx="19.8" cy="18.5" r="1.8"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Hero: clock + Good Morning ===== -->
+    <section class="hero">
+      <img class="hero-clock" src="assets/images/clock.png" alt="8:14" width="361" height="120">
+      <h1 class="hero-title"><img src="assets/images/good-morning.png" alt="Good Morning" width="551" height="67"></h1>
+
+      <img class="bean bean-left" src="assets/images/bean-left.png" alt="" aria-hidden="true">
+      <img class="bean bean-middle" src="assets/images/bean-middle.png" alt="" aria-hidden="true">
+      <img class="bean beans-right" src="assets/images/beans-right.png" alt="" aria-hidden="true">
+    </section>
+
+    <!-- ===== Best Sellers ===== -->
+    <section class="best-sellers" aria-labelledby="best-sellers-title">
+      <h2 id="best-sellers-title" class="section-title">Best Sellers</h2>
+
+      <ul class="product-grid">
+        <li class="product-card">
+          <a href="product-ube.html">
+            <img src="assets/images/bag-ube.png" alt="Ube Powder coffee bag" width="327" height="542">
+            <span class="product-name">Ube Powder</span>
+            <span class="product-brand">Coffee Haus</span>
+            <span class="product-price">$25.00</span>
+          </a>
+        </li>
+        <li class="product-card">
+          <a href="product-caramel.html">
+            <img src="assets/images/bag-caramel.png" alt="Caramel Powder coffee bag" width="327" height="542">
+            <span class="product-name">Caramel Powder</span>
+            <span class="product-brand">Coffee Haus</span>
+            <span class="product-price">$20.00</span>
+          </a>
+        </li>
+        <li class="product-card">
+          <a href="product-peppermint.html">
+            <img src="assets/images/bag-peppermint.png" alt="Seasonal Peppermint Powder coffee bag" width="343" height="542">
+            <span class="product-name">Seasonal Peppermint Powder</span>
+            <span class="product-brand">Coffee Haus</span>
+            <span class="product-price">$25.00</span>
+          </a>
+        </li>
+        <li class="product-card">
+          <a href="product-dark-roast.html">
+            <img src="assets/images/bag-dark-roast.png" alt="Dark Roast Powder coffee bag" width="351" height="542">
+            <span class="product-name">Dark Roast Powder</span>
+            <span class="product-brand">Coffee Haus</span>
+            <span class="product-price">$20.00</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Shop banner ===== -->
+    <section class="shop-banner">
+      <img class="shop-banner-img" src="assets/images/banner-coffee-bags.png" alt="Coffee Haus bags in vanilla, caramel, pumpkin, matcha and peppermint" width="1673" height="505">
+      <div class="shop-banner-text">
+        <h2>See all our options for coffee here</h2>
+        <a class="pill-button" href="shop.html">Click here</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-info">
+      <address>Hafenstraße 27, Hamburg Germany, 20359</address>
+      <p class="footer-hours-title">Hours</p>
+      <ul class="footer-hours">
+        <li>Mon - Thurs - 8:00 am- 4:00 pm</li>
+        <li>Fri - Sat: 9:00 am - 4:00 pm</li>
+        <li>Sun: CLOSED</li>
+      </ul>
+    </div>
+    <img class="footer-photo" src="assets/images/footer-coffee.png" alt="" aria-hidden="true" width="388" height="164">
+  </footer>
+
+</body>
+</html>

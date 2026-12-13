@@ -47,7 +47,6 @@
       items.push(item);
     }
     saveCart(items);
-    updateCartCount();
   }
 
   /* ---------- Cart icon count ---------- */
@@ -75,6 +74,92 @@
       toast.classList.remove("show");
       setTimeout(function () { toast.hidden = true; }, 300);
     }, 2200);
+  }
+
+  /* ---------- Fly-to-cart animation ----------
+     A small bag outline lifts off the Add to Cart button, arcs up
+     to the cart icon, and the cart flashes full white when it lands. */
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Floating cart ----------
+     Once the header scrolls out of view, a round cart button slides
+     into the top-right corner so the cart is always in sight. */
+  var floatingCart = null;
+
+  function setupFloatingCart() {
+    var original = document.querySelector(".site-header .cart-link");
+    if (!original || !("IntersectionObserver" in window)) return;
+    floatingCart = original.cloneNode(true);
+    floatingCart.classList.add("floating-cart");
+    floatingCart.removeAttribute("aria-current");
+    floatingCart.setAttribute("tabindex", "-1"); // the header cart is the one for keyboards
+    document.body.appendChild(floatingCart);
+
+    var header = document.querySelector(".site-header");
+    new IntersectionObserver(function (entries) {
+      floatingCart.classList.toggle("show", !entries[0].isIntersecting);
+    }).observe(header);
+  }
+
+  // The cart icon the visitor can currently see
+  function headerCart() {
+    var original = document.querySelector(".site-header .cart-link");
+    if (floatingCart && floatingCart.classList.contains("show")) return floatingCart;
+    return original;
+  }
+
+  function isOnScreen(el) {
+    var r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight;
+  }
+
+  function flashCart() {
+    var cart = headerCart();
+    if (!cart) return;
+    cart.classList.remove("cart-flash");
+    void cart.offsetWidth; // restart the animation if it is already running
+    cart.classList.add("cart-flash");
+  }
+
+  function flyToCart(fromEl, sizeId, done) {
+    var cart = headerCart();
+    if (!cart || reduceMotion || !fromEl.animate) {
+      flashCart();
+      done();
+      return;
+    }
+
+    var start = fromEl.getBoundingClientRect();
+    var end = cart.getBoundingClientRect();
+
+    var bag = document.createElement("span");
+    bag.className = "fly-bag fly-bag-" + sizeId;
+    bag.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bag);
+
+    var bagW = bag.offsetWidth, bagH = bag.offsetHeight;
+    var x0 = start.left + start.width / 2 - bagW / 2;
+    var y0 = start.top + start.height / 2 - bagH / 2;
+    var x1 = end.left + end.width / 2 - bagW / 2;
+    var y1 = end.top + end.height / 2 - bagH / 2;
+    // the arc: rise quickly first, then glide sideways into the cart,
+    // staying inside the window the whole way
+    var midX = x0 + (x1 - x0) * 0.3;
+    var midY = Math.max(8, y1 + (y0 - y1) * 0.3);
+
+    var flight = bag.animate([
+      { transform: "translate(" + x0 + "px," + y0 + "px) scale(1)", opacity: 0 },
+      { transform: "translate(" + x0 + "px," + (y0 - 30) + "px) scale(1.25)", opacity: 1, offset: 0.15 },
+      { transform: "translate(" + midX + "px," + midY + "px) scale(1)", opacity: 1, offset: 0.55 },
+      { transform: "translate(" + x1 + "px," + y1 + "px) scale(0.45)", opacity: 0.9 }
+    ], { duration: 850, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "forwards" });
+
+    flight.onfinish = function () {
+      bag.remove();
+      flashCart();
+      done();
+    };
   }
 
   /* ---------- Product card controls ---------- */
@@ -159,7 +244,17 @@
         image: card.querySelector("img").getAttribute("src"),
         qty: qty
       });
-      showToast("Added " + qty + " × " + name + " (" + sizeLabel + ") to your cart");
+      var message = "Added " + qty + " × " + name + " (" + sizeLabel + ") to your cart";
+      var cart = headerCart();
+      // If the cart icon is scrolled out of view, the flash can't be seen,
+      // so the written message is shown as well.
+      var cartVisible = cart && isOnScreen(cart);
+      addBtn.disabled = true;
+      flyToCart(addBtn, size, function () {
+        updateCartCount();
+        addBtn.disabled = false;
+      });
+      if (!cartVisible) showToast(message);
       setQty(1);
     });
 
@@ -169,6 +264,7 @@
     card.appendChild(actions);
   }
 
+  setupFloatingCart();
   document.querySelectorAll(".shop-card").forEach(buildControls);
   updateCartCount();
 

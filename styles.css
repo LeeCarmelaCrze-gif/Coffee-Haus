@@ -446,6 +446,130 @@ address {
   fill: var(--white);
 }
 
+/* Flash full white when a bag lands in the cart */
+.cart-link.cart-flash {
+  animation: cart-flash-icon 0.9s ease-out;
+}
+
+.cart-link.cart-flash .cart-fill {
+  animation: cart-flash-fill 0.9s ease-out;
+}
+
+.cart-link.cart-flash .cart-count {
+  animation: cart-count-pop 0.5s ease-out;
+}
+
+@keyframes cart-flash-icon {
+  0%   { color: var(--warm-cream); transform: scale(1); }
+  20%  { color: var(--white); transform: scale(1.3); }
+  45%  { color: var(--white); transform: scale(1); }
+  100% { color: var(--warm-cream); transform: scale(1); }
+}
+
+@keyframes cart-flash-fill {
+  0%   { fill: transparent; }
+  15%  { fill: var(--white); }
+  60%  { fill: var(--white); }
+  100% { fill: transparent; }
+}
+
+@keyframes cart-count-pop {
+  0%   { transform: scale(0.4); }
+  60%  { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* Round cart button that appears once the header has scrolled away */
+.floating-cart {
+  position: fixed;
+  top: 18px;
+  right: 22px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--espresso-bean);
+  color: var(--warm-cream);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(-90px);
+  pointer-events: none;
+  transition: transform 0.35s ease, opacity 0.35s ease;
+}
+
+.floating-cart.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.floating-cart .cart-count {
+  top: -2px;
+  right: -2px;
+}
+
+.floating-cart.show.cart-flash {
+  animation: cart-flash-floating 0.9s ease-out;
+}
+
+@keyframes cart-flash-floating {
+  0%   { color: var(--warm-cream); transform: scale(1); }
+  20%  { color: var(--white); transform: scale(1.2); }
+  45%  { color: var(--white); transform: scale(1); }
+  100% { color: var(--warm-cream); transform: scale(1); }
+}
+
+/* The little bag that flies from Add to Cart up to the cart */
+.fly-bag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  border: 2px solid var(--espresso-bean);
+  border-radius: 5px 5px 4px 4px;
+  background: var(--warm-cream);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* the folded top edge, like the size icons */
+.fly-bag::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: -2px;
+  right: -2px;
+  height: 2px;
+  background: var(--espresso-bean);
+  opacity: 0.35;
+}
+
+.fly-bag-12oz {
+  width: 27px;
+  height: 37px;
+}
+
+.fly-bag-2lbs {
+  width: 36px;
+  height: 45px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-link.cart-flash,
+  .floating-cart.show.cart-flash,
+  .cart-link.cart-flash .cart-count {
+    animation: none;
+  }
+
+  .floating-cart {
+    transition: none;
+  }
+}
+
 .cart-count {
   position: absolute;
   top: -8px;

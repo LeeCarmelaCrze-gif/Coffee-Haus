@@ -125,12 +125,9 @@
       }
     });
 
+    // Only the two agreement boxes are required; every text box is optional
     if (missing.length) {
-      var boxes = missing.some(function (i) { return i.type === "checkbox"; });
-      var fields = missing.some(function (i) { return i.type !== "checkbox"; });
-      errorEl.textContent = fields && boxes
-        ? "Please fill in every field and tick both boxes."
-        : fields ? "Please fill in every field." : "Please tick both boxes to continue.";
+      errorEl.textContent = "Please tick both boxes to continue.";
       missing[0].focus();
       return;
     }

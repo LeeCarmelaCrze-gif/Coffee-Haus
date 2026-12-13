@@ -487,10 +487,11 @@ address {
   z-index: 40;
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 58px;
+  justify-content: flex-end;
+  min-width: 58px;
   height: 58px;
-  border-radius: 50%;
+  padding: 0 15px 0 16px;
+  border-radius: 29px;
   background: var(--espresso-bean);
   color: var(--warm-cream);
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
@@ -504,6 +505,31 @@ address {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+}
+
+/* Hover: the circle stretches to the left and says "Check cart" */
+.floating-cart-label {
+  display: inline-block;
+  max-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  opacity: 0;
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--warm-cream);
+  transition: max-width 0.35s ease, opacity 0.25s ease, margin-right 0.35s ease;
+}
+
+.floating-cart:hover .floating-cart-label,
+.floating-cart:focus-visible .floating-cart-label {
+  max-width: 110px;
+  margin-right: 12px;
+  opacity: 1;
+}
+
+.floating-cart:hover {
+  opacity: 1;
 }
 
 .floating-cart .cart-count {

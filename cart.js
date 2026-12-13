@@ -94,6 +94,11 @@
     floatingCart.classList.add("floating-cart");
     floatingCart.removeAttribute("aria-current");
     floatingCart.setAttribute("tabindex", "-1"); // the header cart is the one for keyboards
+    // "Check cart" label that slides out to the left on hover
+    var label = document.createElement("span");
+    label.className = "floating-cart-label";
+    label.textContent = "Check cart";
+    floatingCart.insertBefore(label, floatingCart.firstChild);
     document.body.appendChild(floatingCart);
 
     var header = document.querySelector(".site-header");

@@ -155,11 +155,18 @@
       { transform: "translate(" + x1 + "px," + y1 + "px) scale(0.45)", opacity: 0.9 }
     ], { duration: 850, easing: "cubic-bezier(.45,.05,.55,.95)", fill: "forwards" });
 
-    flight.onfinish = function () {
+    // Finish exactly once: when the flight ends, or after a safety
+    // timeout in case the browser pauses animations (e.g. hidden tab)
+    var finished = false;
+    function finish() {
+      if (finished) return;
+      finished = true;
       bag.remove();
       flashCart();
       done();
-    };
+    }
+    flight.onfinish = finish;
+    setTimeout(finish, 1300);
   }
 
   /* ---------- Product card controls ---------- */

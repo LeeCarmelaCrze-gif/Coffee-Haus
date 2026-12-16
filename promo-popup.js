@@ -22,6 +22,7 @@
   overlay.setAttribute("aria-labelledby", "promo-popup-title");
   overlay.innerHTML =
     '<div class="promo-popup-card">' +
+      '<img class="promo-popup-bg-bean" src="assets/images/green-bean.png" alt="" aria-hidden="true">' +
       '<button type="button" class="promo-popup-close" aria-label="Close">×</button>' +
       '<img class="promo-popup-bean" src="assets/images/receipt-bean.png" alt="" width="57" height="56">' +
       '<p class="promo-popup-kicker">Welcome to Coffee Haus</p>' +

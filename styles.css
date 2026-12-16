@@ -1713,6 +1713,8 @@ html.promo-popup-lock {
 
 .promo-popup-card {
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   width: min(520px, 100%);
   padding: 44px 40px 40px;
   border-radius: 40px;
@@ -1726,6 +1728,27 @@ html.promo-popup-lock {
 
 .promo-popup.open .promo-popup-card {
   transform: none;
+}
+
+/* The olive bean from the cart page, behind a see-through cream
+   layer (same look as the cart panel) */
+.promo-popup-bg-bean {
+  position: absolute;
+  left: -6%;
+  bottom: -14%;
+  z-index: -2;
+  width: 118%;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.promo-popup-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(241, 233, 212, 0.5);
 }
 
 .promo-popup-close {

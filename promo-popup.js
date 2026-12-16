@@ -1,7 +1,7 @@
 /* =========================================================
    Coffee Haus — welcome pop-up with the promo code
    Homepage only (index.html loads this file): shows every time the
-   homepage loads or is refreshed, over a 50% olive green screen. Close with the ×, "Start shopping", Esc, or a
+   homepage loads or is refreshed, over a 50% olive green screen. Close with the ×, Esc, or a
    click outside the message.
    ========================================================= */
 (function () {
@@ -25,7 +25,6 @@
       '<button type="button" class="promo-popup-code" aria-label="Copy code ' + CODE + '">' +
         '<span>' + CODE + '</span><span class="promo-popup-copy">Copy</span>' +
       '</button>' +
-      '<a class="promo-popup-shop" href="shop.html">Start shopping</a>' +
     '</div>';
 
   var lastFocus = document.activeElement;

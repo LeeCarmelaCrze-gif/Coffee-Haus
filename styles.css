@@ -1825,27 +1825,6 @@ html.promo-popup-lock {
   letter-spacing: 0.04em;
 }
 
-.promo-popup-shop {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: max-content;
-  margin: 26px auto 0;
-  padding: 18px 34px;
-  border-radius: 999px;
-  background: var(--dry-cocoa);
-  color: var(--white);
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 20px;
-  box-shadow: 6px 8px 4px rgba(0, 0, 0, 0.3);
-  transition: background-color 0.2s ease;
-}
-
-.promo-popup-shop:hover {
-  background: var(--espresso-bean);
-}
-
 @media (max-width: 760px) {
   .promo-popup-card {
     padding: 40px 22px 30px;

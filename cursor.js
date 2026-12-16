@@ -67,12 +67,11 @@
   var running = false;
 
   /* ---------- Coffee ripple on click ----------
-     A drop lands where you click and rings spread out across the
-     "coffee": dark roast, then mid roast, then light crema. */
+     Two simple rings spread out from the click: dark roast (shows on
+     cream) and light crema just behind it (shows on brown). */
   var RIPPLE_RINGS = [
-    { color: "58, 42, 34",    delay: 0,   life: 620, radius: 30, width: 2.6 },
-    { color: "138, 106, 82",  delay: 90,  life: 640, radius: 40, width: 2.0 },
-    { color: "201, 163, 124", delay: 180, life: 660, radius: 50, width: 1.6 }
+    { color: "58, 42, 34",    delay: 0,   life: 600, radius: 32, width: 1.8 },
+    { color: "201, 163, 124", delay: 110, life: 600, radius: 32, width: 1.6 }
   ];
 
   function addRipple(x, y) {
@@ -86,16 +85,6 @@
     var t = now - r.born;
     var alive = false;
 
-    // the drop itself: a small dot that sinks in quickly
-    if (t < 160) {
-      var d = 1 - t / 160;
-      ctx.beginPath();
-      ctx.fillStyle = "rgba(58, 42, 34, " + (0.85 * d) + ")";
-      ctx.arc(r.x, r.y, 4.5 * d + 1, 0, Math.PI * 2);
-      ctx.fill();
-      alive = true;
-    }
-
     RIPPLE_RINGS.forEach(function (ring) {
       var p = (t - ring.delay) / ring.life;
       if (p < 0) { alive = true; return; }
@@ -103,12 +92,11 @@
       alive = true;
       var ease = 1 - Math.pow(1 - p, 3);          // fast out, slow settle
       var radius = 3 + ease * ring.radius;
-      var alpha = 0.9 * (1 - p) * (1 - p);
+      var alpha = 0.8 * (1 - p);
       ctx.beginPath();
       ctx.strokeStyle = "rgba(" + ring.color + ", " + alpha + ")";
-      ctx.lineWidth = ring.width * (1 - p * 0.6);
-      // a slightly squashed circle reads like a ripple on a cup's surface
-      ctx.ellipse(r.x, r.y, radius, radius * 0.86, 0, 0, Math.PI * 2);
+      ctx.lineWidth = ring.width;
+      ctx.arc(r.x, r.y, radius, 0, Math.PI * 2);
       ctx.stroke();
     });
     return alive;

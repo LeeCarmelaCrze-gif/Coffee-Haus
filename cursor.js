@@ -27,7 +27,8 @@
 
 /* =========================================================
    Coffee crumbs left behind along the mouse's path; they stay
-   where they land (no falling) and fade out
+   where they land (no falling) and fade out. Clicking also
+   sends a coffee ripple out from the cursor.
    Drawn on one see-through canvas laid over the page, so it
    never blocks clicks. Off for touch screens and for visitors
    who turn on "reduce motion".
@@ -62,7 +63,63 @@
   window.addEventListener("resize", resize);
 
   var crumbs = [];
+  var ripples = [];
   var running = false;
+
+  /* ---------- Coffee ripple on click ----------
+     A drop lands where you click and rings spread out across the
+     "coffee": dark roast, then mid roast, then light crema. */
+  var RIPPLE_RINGS = [
+    { color: "58, 42, 34",    delay: 0,   life: 620, radius: 30, width: 2.6 },
+    { color: "138, 106, 82",  delay: 90,  life: 640, radius: 40, width: 2.0 },
+    { color: "201, 163, 124", delay: 180, life: 660, radius: 50, width: 1.6 }
+  ];
+
+  function addRipple(x, y) {
+    ripples.push({ x: x, y: y, born: performance.now() });
+    if (ripples.length > 12) ripples.shift();
+    start();
+  }
+
+  // returns false once the whole ripple has finished
+  function drawRipple(r, now) {
+    var t = now - r.born;
+    var alive = false;
+
+    // the drop itself: a small dot that sinks in quickly
+    if (t < 160) {
+      var d = 1 - t / 160;
+      ctx.beginPath();
+      ctx.fillStyle = "rgba(58, 42, 34, " + (0.85 * d) + ")";
+      ctx.arc(r.x, r.y, 4.5 * d + 1, 0, Math.PI * 2);
+      ctx.fill();
+      alive = true;
+    }
+
+    RIPPLE_RINGS.forEach(function (ring) {
+      var p = (t - ring.delay) / ring.life;
+      if (p < 0) { alive = true; return; }
+      if (p >= 1) return;
+      alive = true;
+      var ease = 1 - Math.pow(1 - p, 3);          // fast out, slow settle
+      var radius = 3 + ease * ring.radius;
+      var alpha = 0.9 * (1 - p) * (1 - p);
+      ctx.beginPath();
+      ctx.strokeStyle = "rgba(" + ring.color + ", " + alpha + ")";
+      ctx.lineWidth = ring.width * (1 - p * 0.6);
+      // a slightly squashed circle reads like a ripple on a cup's surface
+      ctx.ellipse(r.x, r.y, radius, radius * 0.86, 0, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    return alive;
+  }
+
+  function start() {
+    if (!running) {
+      running = true;
+      requestAnimationFrame(frame);
+    }
+  }
   var lastX = null, lastY = null, travelled = 0;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -127,7 +184,10 @@
       // crumbs stay put along the trail: full strength at first, then fade out
       drawCrumb(c, age < 0.35 ? 1 : 1 - (age - 0.35) / 0.65);
     }
-    if (crumbs.length) {
+    for (var k = ripples.length - 1; k >= 0; k--) {
+      if (!drawRipple(ripples[k], now)) ripples.splice(k, 1);
+    }
+    if (crumbs.length || ripples.length) {
       requestAnimationFrame(frame);
     } else {
       running = false;
@@ -151,11 +211,12 @@
       var len = Math.sqrt(dx * dx + dy * dy) || 1;
       crumbs.push(makeCrumb(x - (dx / len) * back, y - (dy / len) * back));
     }
-    if (!running) {
-      running = true;
-      requestAnimationFrame(frame);
-    }
+    start();
   }, { passive: true });
+
+  document.addEventListener("mousedown", function (e) {
+    if (e.button === 0) addRipple(e.clientX, e.clientY);
+  });
 
   document.addEventListener("mouseleave", function () { lastX = null; });
 })();

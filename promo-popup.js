@@ -1,19 +1,13 @@
 /* =========================================================
    Coffee Haus — welcome pop-up with the promo code
-   Shows once per visit (first page opened), over a 50% olive
-   green screen. Close with the ×, "Start shopping", Esc, or a
+   Shows every time a page loads (any page, including refreshes),
+   over a 50% olive green screen. Close with the ×, "Start shopping", Esc, or a
    click outside the message.
    ========================================================= */
 (function () {
   "use strict";
 
   var CODE = "GODILOVECOFFEE";
-  var SEEN_KEY = "coffeeHausPromoSeen";
-
-  try {
-    if (sessionStorage.getItem(SEEN_KEY)) return;
-    sessionStorage.setItem(SEEN_KEY, "1");
-  } catch (e) { /* storage blocked: just show it */ }
 
   var overlay = document.createElement("div");
   overlay.className = "promo-popup";
@@ -54,6 +48,8 @@
   overlay.querySelector(".promo-popup-close").addEventListener("click", close);
 
   // "Start shopping": already on the shop? just close
+  // (going to the shop from another page shows the pop-up there again,
+  // so this button only closes it when you're already shopping)
   overlay.querySelector(".promo-popup-shop").addEventListener("click", function (e) {
     if (/shop\.html$/.test(location.pathname)) {
       e.preventDefault();

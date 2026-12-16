@@ -1684,6 +1684,166 @@ address {
 }
 
 /* =========================================================
+   Welcome pop-up with the promo code (promo-popup.js)
+   ========================================================= */
+html.promo-popup-lock {
+  overflow: hidden;
+}
+
+.promo-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  /* the site's olive green at 50% opacity */
+  background: rgba(137, 139, 58, 0.5);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  cursor: var(--cursor-default);
+}
+
+.promo-popup.open {
+  opacity: 1;
+}
+
+.promo-popup-card {
+  position: relative;
+  width: min(520px, 100%);
+  padding: 44px 40px 40px;
+  border-radius: 40px;
+  background: var(--warm-cream);
+  color: var(--espresso-bean);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(58, 42, 34, 0.35);
+  transform: translateY(18px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(.2, .9, .3, 1.2);
+}
+
+.promo-popup.open .promo-popup-card {
+  transform: none;
+}
+
+.promo-popup-close {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--espresso-bean);
+  font-size: 30px;
+  line-height: 40px;
+  cursor: var(--cursor-pointer);
+  transition: background-color 0.2s ease;
+}
+
+.promo-popup-close:hover {
+  background: rgba(58, 42, 34, 0.08);
+}
+
+.promo-popup-bean {
+  width: 46px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+.promo-popup-kicker {
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.promo-popup-title {
+  margin: 6px 0 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(34px, 6vw, 46px);
+  line-height: 1.1;
+}
+
+.promo-popup-text {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: 19px;
+}
+
+.promo-popup-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 12px 22px;
+  border: 2px dashed var(--olive);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--espresso-bean);
+  font-family: var(--font-ui);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  cursor: var(--cursor-pointer);
+}
+
+.promo-popup-copy {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--olive);
+  color: var(--white);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.promo-popup-shop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  margin: 26px auto 0;
+  padding: 18px 34px;
+  border-radius: 999px;
+  background: var(--dry-cocoa);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 20px;
+  box-shadow: 6px 8px 4px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s ease;
+}
+
+.promo-popup-shop:hover {
+  background: var(--espresso-bean);
+}
+
+@media (max-width: 760px) {
+  .promo-popup-card {
+    padding: 40px 22px 30px;
+    border-radius: 30px;
+  }
+
+  .promo-popup-code {
+    font-size: 16px;
+    gap: 10px;
+    padding-left: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .promo-popup,
+  .promo-popup-card {
+    transition: none;
+  }
+}
+
+/* =========================================================
    Smaller screens
    ========================================================= */
 @media (max-width: 1100px) {

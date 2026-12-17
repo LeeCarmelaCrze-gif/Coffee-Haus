@@ -2000,6 +2000,19 @@ html.promo-popup-lock {
   margin: 10px 0 0;
 }
 
+/* Ube's page: its bag is a little larger (352 × 584) and sits closer to the corner */
+.product-detail-ube {
+  grid-template-columns: 352px minmax(0, 1fr) auto;
+  column-gap: 121px;
+  padding-top: 13px;
+  padding-bottom: 12px;
+  padding-left: 13px;
+}
+
+.product-detail-ube .product-title {
+  margin-top: 107px;
+}
+
 .page-product .site-footer {
   margin-top: 0;
 }

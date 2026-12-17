@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ube Powder — Coffee Haus</title>
+  <meta name="description" content="Ube Powder from Coffee Haus: our house blend with real ube, smooth, nutty and gently sweet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Lato:wght@700&family=Montserrat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=33">
+</head>
+<body class="page-product">
+
+  <div class="top-bar" aria-hidden="true"></div>
+
+  <!-- ===== Header / menu bar ===== -->
+  <header class="site-header">
+    <a class="header-icon header-instagram" href="https://www.instagram.com/" aria-label="Coffee Haus on Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+        <circle cx="12" cy="12" r="4.3"/>
+        <circle cx="17.6" cy="6.4" r="0.9" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+
+    <a class="logo" href="index.html">
+      <img src="assets/images/logo.png" alt="Coffee Haus — Nordisch Geröstet, Herzlich Serviert" width="557" height="139">
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-icon" href="search.html" aria-label="Search">
+        <svg width="20" height="18" viewBox="0 0 20 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <circle cx="8" cy="7.5" r="6.2"/>
+          <path d="M12.6 11.8 18.5 16.8"/>
+        </svg>
+      </a>
+      <a class="header-icon cart-link" href="cart.html" aria-label="Cart">
+        <svg width="27" height="22" viewBox="0 0 27 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="cart-fill" d="M6.1 5H25l-3.4 8.7H8z"/>
+          <path d="M1 1.5h3.6l3.4 12.2h13.6L25 5H6.1"/>
+          <circle class="cart-fill" cx="9.6" cy="18.5" r="1.8"/>
+          <circle class="cart-fill" cx="19.8" cy="18.5" r="1.8"/>
+        </svg>
+        <span class="cart-count" hidden>0</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ===== Breadcrumb ===== -->
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a> <strong>/</strong> <a href="shop.html">Coffee Bags</a> / <strong>Ube Powder</strong>
+  </nav>
+
+  <main class="product-page">
+    <img class="product-bean" src="assets/images/green-bean.png" alt="" aria-hidden="true" width="1092" height="750">
+
+    <!-- data-price = the 2 lbs price; cart.js adds the size picker, quantity and Add to Cart -->
+    <article class="product-detail product-detail-ube shop-card" data-id="ube" data-name="Ube Powder" data-price="25">
+      <img class="product-bag" src="assets/images/product/ube-large.png" alt="Ube Powder coffee bag" width="352" height="584">
+      <h1 class="product-title">Ube Powder</h1>
+      <p class="product-brand-line">Coffee Haus</p>
+      <p class="product-desc">A little purple magic in every scoop. Our house blend meets real ube for a coffee that's smooth, nutty, and gently sweet — like your favorite latte went on a tropical vacation — and all it takes is a spoonful stirred into hot water or milk for a café-worthy cup in seconds, small batch and big flavor with no fuss.</p>
+      <p class="shop-price product-price">$18.00</p>
+    </article>
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="footer-info">
+      <address>Hafenstraße 27, Hamburg Germany, 20359</address>
+      <p class="footer-hours-title">Hours</p>
+      <ul class="footer-hours">
+        <li>Mon - Thurs - 8:00 am- 4:00 pm</li>
+        <li>Fri - Sat: 9:00 am - 4:00 pm</li>
+        <li>Sun: CLOSED</li>
+      </ul>
+    </div>
+    <img class="footer-photo" src="assets/images/footer-coffee.png" alt="" aria-hidden="true" width="388" height="164">
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="cart.js?v=10"></script>
+  <script src="cursor.js?v=7"></script>
+</body>
+</html>

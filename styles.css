@@ -1056,15 +1056,18 @@ address {
 
 .cart-item {
   display: grid;
-  grid-template-columns: 34px 49px minmax(0, 1fr) 140px 139px;
+  /* × at the far left, then an empty gap, then the picture where it was */
+  grid-template-columns: 34px minmax(0, calc(26.5% - 98px)) 49px minmax(0, 1fr) 140px 139px;
+  grid-template-areas: "remove gap thumb info total qty";
   align-items: center;
   column-gap: 32px;
-  padding: 0 0 18px calc(26.5% - 66px);
+  padding: 0 0 18px 0;
   margin-bottom: 18px;
   border-bottom: 1px solid rgba(58, 42, 34, 0.12);
 }
 
 .cart-thumb {
+  grid-area: thumb;
   width: 49px;
   height: 81px;
   object-fit: cover;
@@ -1072,6 +1075,7 @@ address {
 }
 
 .cart-info {
+  grid-area: info;
   text-align: center;
 }
 
@@ -1090,8 +1094,9 @@ address {
   opacity: 0.8;
 }
 
-/* Round x button before the bag picture: removes the item */
+/* Round x button at the far left of the row: removes the item */
 .cart-remove {
+  grid-area: remove;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1113,6 +1118,7 @@ address {
 }
 
 .cart-line-total {
+  grid-area: total;
   margin: 0;
   font-family: var(--font-body);
   font-size: 24px;
@@ -1121,6 +1127,7 @@ address {
 }
 
 .cart-qty {
+  grid-area: qty;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2070,7 +2077,8 @@ html.promo-popup-lock {
   }
 
   .cart-item {
-    padding-left: 0;
+    grid-template-columns: 34px 49px minmax(0, 1fr) 120px 139px;
+    grid-template-areas: "remove thumb info total qty";
   }
 
   .checkout-button {

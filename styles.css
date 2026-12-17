@@ -1056,10 +1056,10 @@ address {
 
 .cart-item {
   display: grid;
-  grid-template-columns: 49px minmax(0, 1fr) 140px 139px;
+  grid-template-columns: 34px 49px minmax(0, 1fr) 140px 139px;
   align-items: center;
   column-gap: 32px;
-  padding: 0 0 18px 26.5%;
+  padding: 0 0 18px calc(26.5% - 66px);
   margin-bottom: 18px;
   border-bottom: 1px solid rgba(58, 42, 34, 0.12);
 }
@@ -1090,22 +1090,26 @@ address {
   opacity: 0.8;
 }
 
+/* Round x button before the bag picture: removes the item */
 .cart-remove {
-  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  border: 0;
-  background: none;
+  border: 1.5px solid var(--espresso-bean);
+  border-radius: 50%;
+  background: transparent;
   color: var(--espresso-bean);
-  font-family: var(--font-ui);
-  font-weight: 700;
-  font-size: 12px;
-  text-decoration: underline;
   cursor: var(--cursor-pointer);
-  opacity: 0.7;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.cart-remove:hover {
-  opacity: 1;
+.cart-remove:hover,
+.cart-remove:focus-visible {
+  background: var(--espresso-bean);
+  color: var(--warm-cream);
 }
 
 .cart-line-total {
@@ -2206,14 +2210,15 @@ html.promo-popup-lock {
   }
 
   .cart-item {
-    grid-template-columns: 49px minmax(0, 1fr) auto;
+    grid-template-columns: 30px 49px minmax(0, 1fr) auto;
     grid-template-areas:
-      "thumb info qty"
-      "thumb info total";
+      "remove thumb info qty"
+      "remove thumb info total";
     column-gap: 12px;
     row-gap: 6px;
   }
 
+  .cart-remove { grid-area: remove; width: 30px; height: 30px; }
   .cart-thumb { grid-area: thumb; }
   .cart-info { grid-area: info; text-align: left; }
   .cart-qty { grid-area: qty; width: 112px; height: 44px; padding: 0 10px; }

@@ -47,15 +47,17 @@
       var meta = document.createElement("p");
       meta.className = "cart-meta";
       meta.textContent = (item.sizeLabel || "") + " · " + Cart.money(item.price) + " each";
+      info.appendChild(name);
+      info.appendChild(meta);
+
+      // Round x button at the start of the row: removes the item
       var remove = document.createElement("button");
       remove.type = "button";
       remove.className = "cart-remove";
-      remove.textContent = "Remove";
-      remove.setAttribute("aria-label", "Remove " + item.name + " (" + item.sizeLabel + ")");
+      remove.innerHTML = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+      remove.setAttribute("aria-label", "Remove " + item.name + " (" + item.sizeLabel + ") from cart");
+      remove.title = "Remove from cart";
       remove.addEventListener("click", function () { changeQty(index, -item.qty); });
-      info.appendChild(name);
-      info.appendChild(meta);
-      info.appendChild(remove);
 
       var lineTotal = document.createElement("p");
       lineTotal.className = "cart-line-total";
@@ -83,6 +85,7 @@
       pill.appendChild(count);
       pill.appendChild(plus);
 
+      li.appendChild(remove);
       li.appendChild(img);
       li.appendChild(info);
       li.appendChild(lineTotal);

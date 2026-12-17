@@ -264,8 +264,8 @@ address {
 }
 
 .bean-middle {
-  left: 17.19%;
-  top: 70.16%;
+  left: 4.46%;
+  top: 66.57%;
   width: 32.81%;
 }
 
@@ -273,6 +273,50 @@ address {
   left: 69.68%;
   top: 58.11%;
   width: 30.32%;
+}
+
+/* ---------- Our story (latte cup + paragraph) ---------- */
+.story {
+  position: relative;
+  z-index: 2; /* the cup sits over the hero's beans */
+  padding: 0 24px;
+}
+
+.story-visual {
+  position: relative;
+  width: min(941px, 54.46vw);
+  aspect-ratio: 941 / 706;
+  /* the cup straddles the cream and brown areas, like the design */
+  margin: calc(-1 * min(281px, 16.26vw)) auto 0;
+}
+
+/* brown disc behind the saucer */
+.story-circle {
+  position: absolute;
+  left: 16.15%;
+  top: 4.82%;
+  width: 67.69%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--dry-cocoa);
+}
+
+.story-mug {
+  position: relative;
+  width: 100%;
+}
+
+.story-text {
+  max-width: 1003px;
+  margin: 16px auto 0;
+  font-family: var(--font-body);
+  font-size: clamp(19px, 1.85vw, 32px);
+  line-height: 1.3;
+  color: var(--warm-cream);
+}
+
+.best-sellers-after-story {
+  padding-top: 17px;
 }
 
 /* ---------- Best Sellers ---------- */
@@ -2117,5 +2161,18 @@ html.promo-popup-lock {
   .add-to-cart {
     width: 142px;
     font-size: 16px;
+  }
+
+  .story-visual {
+    width: min(420px, 96vw);
+    margin-top: -90px;
+  }
+
+  .story-text {
+    margin-top: 10px;
+  }
+
+  .best-sellers-after-story {
+    padding-top: 40px;
   }
 }

@@ -784,11 +784,20 @@ address {
   color: var(--espresso-bean);
 }
 
-.shop-card > img {
+.shop-card > img,
+.shop-card-link > img {
   width: 100%;
   aspect-ratio: 281 / 432;
   object-fit: contain;
   object-position: left top;
+}
+
+.shop-card-link {
+  display: block;
+}
+
+.shop-name a:hover {
+  text-decoration: underline;
 }
 
 .shop-name,
@@ -1890,8 +1899,144 @@ html.promo-popup-lock {
 }
 
 /* =========================================================
+   Product page ("Caramel 1" in Figma)
+   ========================================================= */
+.product-page {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 24px 38px;
+  background: var(--dry-cocoa);
+}
+
+.product-bean {
+  position: absolute;
+  left: 0;
+  top: -75px;
+  width: 63.2%;
+  max-width: 1092px;
+  pointer-events: none;
+  user-select: none;
+}
+
+.product-detail {
+  position: relative;
+  display: grid;
+  grid-template-columns: 343px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto auto 1fr;
+  grid-template-areas:
+    "bag title title"
+    "bag desc  desc"
+    "bag .     price"
+    "bag sizes actions"
+    "bag .     .";
+  column-gap: 112px;
+  width: min(1477px, 100%);
+  min-height: 609px;
+  margin: 0 auto;
+  padding: 21px 71px 26px 31px;
+  border-radius: 25px;
+  background: rgba(241, 233, 212, 0.85);
+  color: var(--espresso-bean);
+}
+
+.product-detail > .product-bag {
+  grid-area: bag;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: auto; /* keep the big bag's own shape, not the shop card's */
+  border-radius: 25px;
+}
+
+.product-title {
+  grid-area: title;
+  margin: 99px 0 0 4px;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(38px, 3.46vw, 60px);
+  line-height: 1.15;
+}
+
+.product-brand-line {
+  grid-area: title;
+  align-self: end;
+  margin: 0 0 -38px 4px;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: clamp(20px, 1.73vw, 30px);
+  letter-spacing: 0.56em;
+  line-height: 1.2;
+}
+
+.product-desc {
+  grid-area: desc;
+  max-width: 901px;
+  margin: 52px 0 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 30px;
+  color: #000;
+}
+
+.product-detail .product-price {
+  grid-area: price;
+  justify-self: end;
+  margin: 72px 0 0;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.product-detail .size-picker {
+  grid-area: sizes;
+  align-self: end;
+  margin: 10px 0 0;
+}
+
+.product-detail .shop-actions {
+  grid-area: actions;
+  align-self: end;
+  justify-self: end;
+  margin: 10px 0 0;
+}
+
+.page-product .site-footer {
+  margin-top: 0;
+}
+
+/* =========================================================
    Smaller screens
    ========================================================= */
+@media (max-width: 1100px) {
+  .product-detail {
+    grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+    grid-template-areas:
+      "bag title"
+      "bag desc"
+      "bag ."
+      "bag price"
+      "sizes actions";
+    grid-template-rows: auto auto 1fr auto auto;
+    column-gap: 40px;
+    row-gap: 12px;
+    padding: 24px;
+  }
+
+  .product-title {
+    margin-top: 24px;
+  }
+
+  .product-desc {
+    margin-top: 48px;
+    font-size: 18px;
+    line-height: 27px;
+  }
+
+  .product-detail .size-picker {
+    margin-top: 16px;
+  }
+}
+
 @media (max-width: 1100px) {
   .checkout-panel {
     grid-template-columns: minmax(0, 1fr);
@@ -2145,7 +2290,8 @@ html.promo-popup-lock {
     row-gap: 72px;
   }
 
-  .shop-card > img {
+  .shop-card > img,
+  .shop-card-link > img {
     max-width: 300px;
   }
 
@@ -2174,5 +2320,58 @@ html.promo-popup-lock {
 
   .best-sellers-after-story {
     padding-top: 40px;
+  }
+
+  /* Product page on phones: bag on top, then the details */
+  .product-page {
+    padding: 20px 12px 28px;
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    grid-template-areas:
+      "bag bag"
+      "title title"
+      "desc desc"
+      "price price"
+      "sizes actions";
+    row-gap: 10px;
+    min-height: 0;
+    padding: 16px 16px 22px;
+  }
+
+  .product-detail > .product-bag {
+    justify-self: center;
+    width: min(280px, 100%);
+  }
+
+  .product-title {
+    margin: 10px 0 0;
+  }
+
+  .product-brand-line {
+    margin: 0 0 -26px;
+    font-size: 16px;
+  }
+
+  .product-desc {
+    margin-top: 26px;
+    font-size: 17px;
+    line-height: 25px;
+  }
+
+  .product-detail .product-price {
+    justify-self: start;
+    margin-top: 6px;
+  }
+
+  .product-detail .size-picker {
+    margin: 0;
+  }
+
+  .product-bean {
+    width: 150%;
+    top: 120px;
   }
 }
